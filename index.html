@@ -213,6 +213,49 @@ part(new THREE.ConeGeometry(.09,.65,6),stone,.58,.65,.05);
 hero.position.set(0,0,12);
 
 let moveX=0,moveY=0;
+// Анимация движения Кайрена
+let walkTime = 0;
+
+const legs = hero.children.filter(
+  obj => obj.geometry.type === 'BoxGeometry' &&
+  obj.position.y === 0.55
+);
+
+const arms = hero.children.filter(
+  obj => obj.geometry.type === 'BoxGeometry' &&
+  Math.abs(obj.position.x) === 0.55
+);
+
+const capePart = hero.children.find(
+  obj => obj.geometry.type === 'BoxGeometry' &&
+  obj.position.y === 1.4 &&
+  obj.position.z < 0
+);
+
+function animateCharacter(dt) {
+  const moving = Math.abs(moveX) + Math.abs(moveY) > 0.1;
+
+  if (moving) {
+    walkTime += dt * 10;
+
+    const swing = Math.sin(walkTime) * 0.45;
+
+    legs[0].rotation.x = swing;
+    legs[1].rotation.x = -swing;
+
+    arms[0].rotation.x = -swing * 0.7;
+    arms[1].rotation.x = swing * 0.7;
+
+    if (capePart) {
+      capePart.rotation.x = -0.12 + Math.sin(walkTime * 2) * 0.08;
+    }
+  } else {
+    legs.forEach(obj => obj.rotation.x = 0);
+    arms.forEach(obj => obj.rotation.x = 0);
+
+    if (capePart) capePart.rotation.x = -0.12;
+  }
+}
 let angle=0;
 let cameraDistance=8;
 let dragging=false,lastX=0;
@@ -267,7 +310,7 @@ const dt=Math.min(clock.getDelta(),.05);
 
 const forward=new THREE.Vector3(Math.sin(angle),0,Math.cos(angle));
 const right=new THREE.Vector3(Math.cos(angle),0,-Math.sin(angle));
-
+animateCharacter(dt);
 hero.position.addScaledVector(forward,-moveY*dt*6);
 hero.position.addScaledVector(right,moveX*dt*6);
 
