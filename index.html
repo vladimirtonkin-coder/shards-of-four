@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Осколки Четырёх</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131a;color:#eee;font-family:Georgia,serif}
+header{padding:18px;text-align:center;background:#171d29;border-bottom:1px solid #806b43}
+h1{color:#d8b66d;margin:0;font-size:26px}
+#game{height:65vh;min-height:360px;position:relative;overflow:hidden;background:linear-gradient(#263344,#657078 55%,#20251f)}
+#scene{position:absolute;inset:0;background:
+radial-gradient(ellipse at 50% 70%,#bd9b5b55,transparent 55%),
+linear-gradient(115deg,transparent 35%,#18202b 35% 42%,transparent 42%),
+linear-gradient(245deg,transparent 35%,#18202b 35% 42%,transparent 42%)}
+#hero{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);font-size:64px;filter:drop-shadow(0 5px 5px #000)}
+#location{position:absolute;top:15px;left:15px;color:#f2d89e;text-shadow:1px 2px #000}
+#message{position:absolute;bottom:12px;left:12px;right:12px;padding:14px;background:#10131add;border:1px solid #806b43;line-height:1.5}
+#controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
+button{background:#252e3c;color:#f1d59a;border:1px solid #806b43;border-radius:8px;padding:15px;font-size:16px}
+button:active{background:#59472c}
+#actions{display:flex;gap:8px;padding:0 12px 12px}
+#actions button{flex:1}
+</style>
+</head>
+<body>
+<header><h1>ОСКОЛКИ ЧЕТЫРЁХ</h1><small>Этерия • Пролог</small></header>
+<div id="game">
+<div id="scene"></div>
+<div id="location">ЭЛЬДАРИОН</div>
+<div id="hero">🧙🏻‍♂️</div>
+<div id="message">Кайрен прибывает в Эльдарион. Город кажется спокойным, но за красивыми фасадами скрывается опасность. Нужно найти поместье торговца Эстариона.</div>
+</div>
+<div id="controls">
+<div></div><button onclick="move('north')">▲</button><div></div>
+<button onclick="move('west')">◀</button><button onclick="move('south')">▼</button><button onclick="move('east')">▶</button>
+</div>
+<div id="actions">
+<button onclick="interact()">Взаимодействовать</button>
+<button onclick="look()">Осмотреться</button>
+</div>
+<script>
+let x=50,y=15;
+function move(dir){
+if(dir==='north')y=Math.min(75,y+8);
+if(dir==='south')y=Math.max(5,y-8);
+if(dir==='west')x=Math.max(8,x-8);
+if(dir==='east')x=Math.min(92,x+8);
+document.getElementById('hero').style.left=x+'%';
+document.getElementById('hero').style.bottom=y+'%';
+document.getElementById('message').textContent='Кайрен осторожно продвигается по улицам Эльдариона.';
+}
+function interact(){
+document.getElementById('message').textContent='Пока здесь не с кем взаимодействовать. Впереди — поместье Эстариона.';
+}
+function look(){
+document.getElementById('message').textContent='Вокруг высокие эльфийские здания, узкие улицы и подозрительные фигуры в переулках. Где-то впереди находится поместье торговца.';
+}
+</script>
+</body>
+</html>
